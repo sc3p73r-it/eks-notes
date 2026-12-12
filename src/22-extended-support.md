@@ -9,18 +9,17 @@ Amazon EKS offers two support windows for Kubernetes versions: Standard Support 
 ## Support Lifecycle
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                  Kubernetes Version Lifecycle                            │
-│                                                                         │
-│  Kubernetes version N released                                          │
-│  │                                                                      │
-│  ├── Standard Support (14 months)................................................................│
-│  │                                                                      │
-│  └── Extended Support (additional 12 months).........................│
-│                                                                         │
-│  After Extended Support ends → version is deprecated                    │
-│  → delisted, cluster must be upgraded                                   │
-└─────────────────────────────────────────────────────────────────────────┘
+     ┌──────────────────────────────────────────────────────────┐
+     │              Kubernetes Version Lifecycle                │
+     │                                                          │
+     │  Version N released                                      │
+     │      │                                                   │
+     │      ├── Standard Support (14 months)                    │
+     │      │                                                   │
+     │      └── Extended Support (additional 12 months)         │
+     │                                                          │
+     │  End of Extended Support → upgrade before delisting      │
+     └──────────────────────────────────────────────────────────┘
 ```
 
 | Phase | Duration | Example (K8s 1.28) |

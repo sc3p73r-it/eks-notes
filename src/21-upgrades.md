@@ -20,49 +20,49 @@ Upgrading an EKS cluster involves sequential upgrades of the control plane, add-
 ## Upgrade Flow
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        EKS Upgrade Process                               │
-│                                                                         │
-│  1. Pre-Upgrade Checks                                                   │
-│  ┌─────────────────────────────────────────────────────────────────┐    │
-│  │  - Check current version vs target                              │    │
-│  │  - Review API deprecations                                      │    │
-│  │  - Review add-on compatibility                                  │    │
-│  │  - Check application compatibility                              │    │
-│  └─────────────────────────────────────────────────────────────────┘    │
-│                          │                                              │
-│  2. Backup                                                               │
-│  ┌─────────────────────────────────────────────────────────────────┐    │
-│  │  - Velero backup (config + data)                               │    │
-│  │  - EBS snapshots                                                │    │
-│  │  - Current Terraform state                                      │    │
-│  └─────────────────────────────────────────────────────────────────┘    │
-│                          │                                              │
-│  3. Control Plane Upgrade                                               │
-│  ┌─────────────────────────────────────────────────────────────────┐    │
-│  │  aws eks update-cluster-version --name my-cluster               │    │
-│  │  - AWS upgrades API server, etcd, scheduler, controller manager│    │
-│  │  - Can take 30-60 minutes                                       │    │
-│  └─────────────────────────────────────────────────────────────────┘    │
-│                          │                                              │
-│  4. Add-on Upgrades                                                     │
-│  ┌─────────────────────────────────────────────────────────────────┐    │
-│  │  - vpc-cni, coredns, kube-proxy, aws-ebs-csi-driver             │    │
-│  └─────────────────────────────────────────────────────────────────┘    │
-│                          │                                              │
-│  5. Node Group Upgrade                                                  │
-│  ┌─────────────────────────────────────────────────────────────────┐    │
-│  │  aws eks update-nodegroup-version --cluster-name my-cluster     │    │
-│  │  - Rolling update with surge                                    │    │
-│  └─────────────────────────────────────────────────────────────────┘    │
-│                          │                                              │
-│  6. Application Validation                                              │
-│  ┌─────────────────────────────────────────────────────────────────┐    │
-│  │  - Run smoke tests                                               │    │
-│  │  - Check pod health                                              │    │
-│  │  - Monitor metrics                                               │    │
-│  └─────────────────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────┐
+│                      EKS Upgrade Process                      │
+│                                                               │
+│  1. Pre-Upgrade Checks                                        │
+│┌─────────────────────────────────────────────────────────────┐│
+│  │  - Check current version vs target                    │    │
+│  │  - Review API deprecations                            │    │
+│  │  - Review add-on compatibility                        │    │
+│  │  - Check application compatibility                    │    │
+│└─────────────────────────────────────────────────────────────┘│
+│                          │                                    │
+│  2. Backup                                                    │
+│┌─────────────────────────────────────────────────────────────┐│
+│  │  - Velero backup (config + data)                      │    │
+│  │  - EBS snapshots                                      │    │
+│  │  - Current Terraform state                            │    │
+│└─────────────────────────────────────────────────────────────┘│
+│                          │                                    │
+│  3. Control Plane Upgrade                                     │
+│┌─────────────────────────────────────────────────────────────┐│
+│  │  aws eks update-cluster-version --name my-cluster     │    │
+││- AWS upgrades API server, etcd, scheduler, controllermanager││
+│  │  - Can take 30-60 minutes                             │    │
+│└─────────────────────────────────────────────────────────────┘│
+│                          │                                    │
+│  4. Add-on Upgrades                                           │
+│┌─────────────────────────────────────────────────────────────┐│
+│  │  - vpc-cni, coredns, kube-proxy, aws-ebs-csi-driver    │   │
+│└─────────────────────────────────────────────────────────────┘│
+│                          │                                    │
+│  5. Node Group Upgrade                                        │
+│┌─────────────────────────────────────────────────────────────┐│
+│ │ aws eks update-nodegroup-version --cluster-name my-cluster ││
+│  │  - Rolling update with surge                          │    │
+│└─────────────────────────────────────────────────────────────┘│
+│                          │                                    │
+│  6. Application Validation                                    │
+│┌─────────────────────────────────────────────────────────────┐│
+│  │  - Run smoke tests                                    │    │
+│  │  - Check pod health                                   │    │
+│  │  - Monitor metrics                                    │    │
+│└─────────────────────────────────────────────────────────────┘│
+└───────────────────────────────────────────────────────────────┘
 ```
 
 ---

@@ -9,26 +9,26 @@ A production DevSecOps pipeline integrates security scanning at every stage: sou
 ## DevSecOps Pipeline
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        DevSecOps Pipeline                                │
-│                                                                         │
-│  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐
-│  │Source│─▶│ SAST │─▶│ SCA  │─▶│Secret│─▶│Container│▶│  IaC │─▶│ Build│
-│  │      │  │      │  │      │  │ Scan │  │  Scan │  │ Scan │  │      │
-│  └──────┘  └──────┘  └──────┘  └──────┘  └──────┘  └──────┘  └──────┘
-│     │          │         │         │         │         │         │
-│     ▼          ▼         ▼         ▼         ▼         ▼         ▼
-│  GitHub    Sonar     Dependabot  GitGuardian Trivy    Checkov    Docker
-│  Actions   Qube      /Renovate  /trufflehog /ECR     /tfsec     Build
+┌───────────────────────────────────────────────────────────────┐
+│                       DevSecOps Pipeline                      │
+│                                                               │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
+││Source│─▶│ SAST │─▶│ SCA│─▶│Secret│─▶│Container│▶│IaC│─▶│Build│
+│  │     │  │    │  │    │  │ Scan │  │  Scan │  │ Scan │  │    │
+│  └──────┘ └──────┘ └──────┘ └──────┘ └──────┘ └──────┘ └──────┘
+│     │         │         │         │         │        │        │
+│     ▼         ▼         ▼         ▼         ▼        ▼        ▼
+│  GitHub   Sonar  Dependabot  GitGuardian Trivy  Checkov  Docker
+│  Actions   Qube    /Renovate  /trufflehog /ECR   /tfsec   Build
 │   (300+)    (300+)    (SCA)
-│                                                                         │
-│  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐        │
-│  │ Deploy│─▶│ ECR  │─▶│ArgoCD│─▶│  EKS │─▶│Guard│─▶│ Sec  │        │
-│  │      │  │      │  │      │  │      │  │Duty  │  │ Hub  │        │
-│  └──────┘  └──────┘  └──────┘  └──────┘  └──────┘  └──────┘        │
-│                                                                         │
-│  Runtime Security: Amazon GuardDuty + Falco + CloudWatch                │
-└─────────────────────────────────────────────────────────────────────────┘
+│                                                               │
+│  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐  ┌──────┐   │
+│  │ Deploy│─▶│ ECR  │─▶│ArgoCD│─▶│  EKS │─▶│Guard│─▶│ Sec  │   │
+│  │      │  │      │  │     │  │     │  │Duty  │  │ Hub  │     │
+│  └──────┘  └──────┘  └──────┘  └──────┘  └──────┘  └──────┘   │
+│                                                               │
+│  Runtime Security: Amazon GuardDuty + Falco + CloudWatch      │
+└───────────────────────────────────────────────────────────────┘
 ```
 
 ---

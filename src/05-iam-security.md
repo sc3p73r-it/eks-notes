@@ -9,32 +9,32 @@ EKS security is a shared responsibility model. AWS secures the control plane; th
 ## Authentication and Authorization Flow
 
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                    EKS Authentication Flow                               │
-│                                                                         │
-│  1. kubectl apply -f deployment.yaml                                    │
-│           │                                                             │
-│           ▼                                                             │
-│  2. kubectl → AWS STS (GetCallerIdentity / AssumeRole)                 │
-│           │                                                             │
-│           ▼                                                             │
-│  3. AWS STS → Returns IAM identity (user/role ARN)                     │
-│           │                                                             │
-│           ▼                                                             │
-│  4. kubectl → EKS API Server (with Bearer token from STS)             │
-│           │                                                             │
-│           ▼                                                             │
-│  5. EKS API Server → Authenticator validates token                     │
-│           │   Maps IAM identity to Kubernetes identity                  │
-│           ▼                                                             │
-│  6. EKS API Server → RBAC authorization check                          │
-│           │   Checks ClusterRole/Role/RoleBinding                      │
-│           ▼                                                             │
-│  7. EKS API Server → Admission controllers                              │
-│           │   Pod Security, Resource Quotas, etc.                       │
-│           ▼                                                             │
-│  8. Request processed, resource created                                 │
-└─────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────┐
+│                    EKS Authentication Flow                    │
+│                                                               │
+│  1. kubectl apply -f deployment.yaml                          │
+│           │                                                   │
+│           ▼                                                   │
+│  2. kubectl → AWS STS (GetCallerIdentity / AssumeRole)        │
+│           │                                                   │
+│           ▼                                                   │
+│  3. AWS STS → Returns IAM identity (user/role ARN)            │
+│           │                                                   │
+│           ▼                                                   │
+│  4. kubectl → EKS API Server (with Bearer token from STS)     │
+│           │                                                   │
+│           ▼                                                   │
+│  5. EKS API Server → Authenticator validates token            │
+│         │   Maps IAM identity to Kubernetes identity          │
+│           ▼                                                   │
+│  6. EKS API Server → RBAC authorization check                 │
+│           │   Checks ClusterRole/Role/RoleBinding             │
+│           ▼                                                   │
+│  7. EKS API Server → Admission controllers                    │
+│           │   Pod Security, Resource Quotas, etc.             │
+│           ▼                                                   │
+│  8. Request processed, resource created                       │
+└───────────────────────────────────────────────────────────────┘
 ```
 
 ---

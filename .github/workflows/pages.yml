@@ -37,15 +37,15 @@ jobs:
         run: npm run fonts
 
       - name: Build web edition
-        run: npm run build:web -- --out dist/pages --web-url https://eksnotes.vitaltechmyanmar.com/
+        run: npm run build:web -- --web-url https://eksnotes.vitaltechmyanmar.com/
 
       - name: Preserve custom domain
-        run: cp CNAME dist/pages/web/CNAME
+        run: cp CNAME dist/book/web/CNAME
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist/pages/web
+          path: ./dist/book/web
 
   deploy:
     runs-on: ubuntu-latest

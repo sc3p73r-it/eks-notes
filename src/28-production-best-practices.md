@@ -1,4 +1,4 @@
-# 28. EKS Production Best Practices
+# Chapter 29 - EKS Production Best Practices
 
 ## Overview
 

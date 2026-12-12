@@ -1,4 +1,4 @@
-# 25. Kubernetes Resources Inside EKS
+# Chapter 26 - Kubernetes Resources Inside EKS
 
 ## Overview
 

@@ -1,4 +1,4 @@
-# 10. EKS Observability
+# Chapter 11 - EKS Observability
 
 ## Overview
 

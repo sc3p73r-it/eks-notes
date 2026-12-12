@@ -1,4 +1,4 @@
-# 19. EKS High Availability
+# Chapter 20 - EKS High Availability
 
 ## Overview
 

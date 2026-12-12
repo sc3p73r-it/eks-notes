@@ -1,4 +1,4 @@
-# 15. Container Registry (Amazon ECR)
+# Chapter 16 - Container Registry (Amazon ECR)
 
 ## Overview
 

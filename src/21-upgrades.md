@@ -1,4 +1,4 @@
-# 21. EKS Upgrades
+# Chapter 22 - EKS Upgrades
 
 ## Overview
 

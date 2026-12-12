@@ -1,4 +1,4 @@
-# 4. EKS Networking Deep Dive
+# Chapter 5 - EKS Networking Deep Dive
 
 ## Overview
 

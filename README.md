@@ -2,12 +2,13 @@
 
 A comprehensive, enterprise-grade knowledge base covering Amazon EKS architecture, operations, security, and production best practices.
 
-This repo is also published as a **book-style website** on GitHub Pages (built with mdBook). Topic files live in [`src/`](src/); the chapter order is defined in [`src/SUMMARY.md`](src/SUMMARY.md).
+This repo is also published as a **book-style website** on GitHub Pages (built with md2book). Topic files live in [`src/`](src/); the chapter order is defined by `book.json`.
 
 ## Table of Contents
 
 | File | Topic |
 |------|-------|
+| [src/00-introduction.md](src/00-introduction.md) | Introduction |
 | [src/01-executive-overview.md](src/01-executive-overview.md) | Executive overview, benefits, use cases |
 | [src/02-core-architecture.md](src/02-core-architecture.md) | EKS control plane, data plane, VPC, traffic flows |
 | [src/03-cluster-types-compute.md](src/03-cluster-types-compute.md) | Managed node groups, Auto Mode, EKS Capabilities, Fargate, self-managed, Graviton |
@@ -48,9 +49,14 @@ This repo is also published as a **book-style website** on GitHub Pages (built w
 
 ## Book Site
 
-- Local preview: `mdbook serve` (opens http://localhost:3000)
-- Build output: `mdbook build` → `book/` directory
-- GitHub Pages deployment: `.github/workflows/pages.yml` builds and publishes on every push to `main`
+- Requirements: Node.js 26+ and Chromium via Playwright
+- Install dependencies: `npm ci`
+- Install Chromium: `npx playwright install --with-deps chromium`
+- Fetch fonts: `npm run fonts`
+- Local preview: `npm run serve` (opens http://localhost:8000)
+- Production build: `npm run build` → `dist/book/`
+- Web build: `npm run build:web` → `dist/book/web/`
+- GitHub Pages deployment: `.github/workflows/pages.yml` builds and publishes the web edition
 
 ## Notes
 
@@ -60,7 +66,7 @@ This repo is also published as a **book-style website** on GitHub Pages (built w
 
 ## Suggested Reading Order
 
-1. **Foundation**: 01 → 02 → 03
+1. **Foundation**: 00 → 01 → 02 → 03
 2. **Networking**: 04 → 09
 3. **Security**: 05 → 17 → 18
 4. **Compute & Scaling**: 03 → 08

@@ -1,4 +1,4 @@
-# 2. Amazon EKS Core Architecture
+# Chapter 3 - Amazon EKS Core Architecture
 
 ## Overview
 

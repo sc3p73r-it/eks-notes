@@ -1,4 +1,4 @@
-# 24. Terraform for EKS
+# Chapter 25 - Terraform for EKS
 
 ## Overview
 

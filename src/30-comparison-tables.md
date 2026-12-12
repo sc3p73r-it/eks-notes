@@ -1,4 +1,4 @@
-# 30. Comparison Tables
+# Chapter 31 - Comparison Tables
 
 ## Overview
 

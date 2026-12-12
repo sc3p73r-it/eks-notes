@@ -1,2 +1,4 @@
-# mdBook build output
+# md2book build output
+/dist/
+/node_modules/
 /book/

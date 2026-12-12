@@ -1,4 +1,4 @@
-# 5. EKS IAM and Security
+# Chapter 6 - EKS IAM and Security
 
 ## Overview
 

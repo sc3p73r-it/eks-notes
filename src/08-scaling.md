@@ -1,4 +1,4 @@
-# 8. EKS Scaling
+# Chapter 9 - EKS Scaling
 
 ## Overview
 

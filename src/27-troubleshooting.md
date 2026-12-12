@@ -1,4 +1,4 @@
-# 27. EKS Troubleshooting
+# Chapter 28 - EKS Troubleshooting
 
 ## Overview
 

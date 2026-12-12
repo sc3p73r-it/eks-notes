@@ -1,4 +1,4 @@
-# 23. EKS Cost Optimization
+# Chapter 24 - EKS Cost Optimization
 
 ## Overview
 

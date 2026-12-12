@@ -1,4 +1,4 @@
-# 26. EKS Application Deployment Example
+# Chapter 27 - EKS Application Deployment Example
 
 ## Overview
 

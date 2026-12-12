@@ -1,4 +1,4 @@
-# 1. Executive Overview
+# Chapter 2 - Executive Overview
 
 ## What Is Amazon EKS?
 

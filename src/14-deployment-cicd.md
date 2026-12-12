@@ -1,4 +1,4 @@
-# 14. EKS Deployment and CI/CD
+# Chapter 15 - EKS Deployment and CI/CD
 
 ## Overview
 
@@ -30,7 +30,7 @@ A production CI/CD pipeline for EKS automates the path from source code to runni
 ## GitHub Actions CI Pipeline
 
 ```yaml
-name: Build and Deploy
+name: Build and Update GitOps
 
 on:
   push:
@@ -41,14 +41,15 @@ on:
 env:
   AWS_REGION: us-east-1
   ECR_REPOSITORY: my-app
-  EKS_CLUSTER: my-cluster
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.publish.outputs.image }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -62,38 +63,49 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v2
 
       - name: Build, tag, and push image to ECR
+        id: publish
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
           docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
-          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
 
-  deploy:
+  update-gitops:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+      - name: Checkout GitOps repository
+        uses: actions/checkout@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
+          repository: my-org/platform-gitops
+          token: ${{ secrets.GITOPS_REPO_TOKEN }}
+          path: gitops
 
-      - name: Update kubeconfig
-        run: aws eks update-kubeconfig --name ${{ env.EKS_CLUSTER }} --region ${{ env.AWS_REGION }}
-
-      - name: Deploy to EKS
+      - name: Update the immutable image tag
         run: |
-          kubectl apply -f k8s/manifests/
-          kubectl set image deployment/my-app my-app=${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
-          kubectl rollout status deployment/my-app
+          cd gitops/apps/my-app/overlays/production
+          kustomize edit set image \
+            my-app=${{ needs.build.outputs.image }}
+
+      - name: Commit and push the desired state
+        run: |
+          cd gitops
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/my-app/overlays/production
+          git commit -m "Update my-app to ${{ github.sha }}" || exit 0
+          git push
 ```
+
+The application repository builds and publishes the image; it does not call
+`kubectl` or hold cluster-admin credentials. Argo CD watches the GitOps
+repository and reconciles the EKS cluster after the commit is merged or
+approved. Use a GitHub App or another short-lived credential for
+`GITOPS_REPO_TOKEN`; do not store long-lived AWS or cluster credentials in the
+workflow.
 
 ---
 
@@ -222,14 +234,57 @@ kubectl apply -k k8s/overlays/production
 
 ---
 
-## GitOps with Argo CD
+## Argo CD Integration with EKS
 
-### Installation
+Argo CD is the continuous delivery controller in this GitOps workflow. Git is
+the source of truth for Kubernetes manifests, Helm values, or Kustomize
+overlays; Argo CD continuously compares that desired state with the live state
+in EKS and reconciles drift.
+
+### Recommended: EKS Capability for Argo CD
+
+For new EKS clusters, use the **Argo CD capability** when it meets your
+requirements. AWS runs the Argo CD service in the EKS control plane, so teams
+do not install or operate Argo CD controller pods on worker nodes. AWS
+Identity Center provides user authentication, while the capability role
+controls access to source repositories and AWS services.
+
+Prerequisites include:
+
+- An EKS cluster and `kubectl` access
+- AWS Identity Center configured for Argo CD users
+- An IAM capability role with only the source and deployment permissions Argo CD
+  requires
+- A GitOps repository containing the desired Kubernetes state
+
+Create the capability with the AWS console, AWS CLI, or `eksctl` using the
+current EKS documentation for the required capability-role and Identity Center
+configuration. Verify that it becomes `ACTIVE` before applying Argo CD
+resources:
+
+```bash
+eksctl get capability --cluster my-cluster --region us-east-1
+kubectl get crd applications.argoproj.io applicationsets.argoproj.io \
+  appprojects.argoproj.io
+```
+
+The capability role alone is not application deployment authorization. Grant
+the Argo CD capability the minimum Kubernetes RBAC permissions needed for each
+target cluster and namespace, and register additional clusters explicitly.
+
+### Self-managed Argo CD
+
+Use a self-managed installation when you need custom controller settings,
+pinned Argo CD components, or features not provided by the EKS capability:
 
 ```bash
 kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd \
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
+
+Pin the manifest to a reviewed Argo CD release in production rather than
+tracking `stable`.
 
 ### Application Definition
 
@@ -242,11 +297,11 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/my-org/core-services.git
-    targetRevision: HEAD
-    path: apps/my-app
+    repoURL: https://github.com/my-org/platform-gitops.git
+    targetRevision: main
+    path: apps/my-app/overlays/production
   destination:
-    server: https://kubernetes.default.svc
+    name: my-cluster
     namespace: production
   syncPolicy:
     automated:
@@ -256,6 +311,24 @@ spec:
       - CreateNamespace=true
       - PruneLast=true
 ```
+
+Create the `Application` in the Argo CD namespace. For a managed Argo CD
+capability, use the registered cluster name in `destination.name` when the
+cluster has been registered; use `destination.server` for a self-managed
+in-cluster deployment. Keep application manifests, environment overlays, and
+promotion history in Git so every deployment is reviewable and reversible.
+
+### Validate the Integration
+
+```bash
+kubectl get applications.argoproj.io -n argocd
+argocd app get my-app
+argocd app wait my-app --health --sync
+```
+
+If an application is `OutOfSync`, inspect the repository revision and
+`argocd app diff my-app` before forcing a sync. Treat manual `kubectl apply` as
+an emergency operation and reconcile the same change back into Git afterward.
 
 ### Deployment Strategies in Argo CD
 
@@ -377,7 +450,7 @@ kubectl rollout status deployment/my-app
 | Secrets | Use Kubernetes Secrets or external secret manager |
 | Deployment | Use blue/green or canary for critical apps |
 | Rollback | Always have a rollback plan (previous image) |
-| GitOps | Use Argo CD or Flux for GitOps-based deployment |
+| GitOps | Use Argo CD with EKS (prefer the managed capability where suitable) |
 | Environments | Separate dev/staging/production clusters |
 | IAM | Use short-lived credentials, OIDC authentication |
 | Testing | Run integration tests before production deploy |
@@ -390,4 +463,6 @@ kubectl rollout status deployment/my-app
 - [Helm](https://helm.sh/docs/)
 - [Kustomize](https://kustomize.io/)
 - [Argo CD](https://argo-cd.readthedocs.io/en/stable/)
+- [Argo CD on Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/argocd.html)
+- [EKS Argo CD capability](https://docs.aws.amazon.com/eks/latest/userguide/create-argocd-capability.html)
 - [EKS Blueprints](https://aws.github.io/aws-eks-best-practices/)

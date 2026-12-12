@@ -1,4 +1,4 @@
-# 13. EKS Control Plane Logging
+# Chapter 14 - EKS Control Plane Logging
 
 ## Overview
 

@@ -1,6 +1,6 @@
 # Summary
 
-- [Introduction](README.md)
+- [Introduction](00-introduction.md)
 - [Executive Overview](01-executive-overview.md)
 - [Core Architecture](02-core-architecture.md)
 - [Cluster Types & Compute](03-cluster-types-compute.md)

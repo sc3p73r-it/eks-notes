@@ -1,4 +1,4 @@
-# 32. Command Reference
+# Chapter 33 - Command Reference
 
 ## Overview
 

@@ -1,4 +1,4 @@
-# 36. EKS Workshop Guide
+# Chapter 37 - EKS Workshop Guide
 
 ## Overview
 
@@ -55,6 +55,71 @@ Targets platform engineers and DevOps. **Builds on Amazon EKS Capabilities** —
 | **ACK** (AWS Controllers for Kubernetes) | Provision a real DynamoDB table by applying a `Table` resource; migrate a microservice from in-cluster mock to AWS table via EKS Pod Identity |
 | **Argo CD** | GitOps delivery from a pre-seeded AWS CodeCommit repo; sign in to the managed Argo CD UI via **AWS IAM Identity Center** |
 | **kro** (Kube Resource Orchestrator) | Compose multiple apply steps into a single `CartsStack` via `ResourceGraphDefinition`; watch kro reconcile the whole graph |
+
+### Argo CD Course Module: GitOps Delivery on EKS
+
+The Argo CD lab is a complete GitOps exercise, not just an installation demo.
+It uses the **Argo CD EKS capability**, a pre-seeded CodeCommit repository, and
+AWS IAM Identity Center. There is no local Argo CD admin password and no Argo
+CD controller Deployment to operate in the cluster.
+
+#### Learning objectives
+
+By the end of the lab, you should be able to:
+
+1. Explain the flow from a Git commit to a reconciled EKS workload.
+2. Verify an Argo CD capability and its Kubernetes custom resources.
+3. Register an EKS cluster as an Argo CD deployment target.
+4. Create an `Application` with automated sync, pruning, and self-healing.
+5. Trigger a deployment by changing a manifest in CodeCommit and inspect the
+   resulting sync and health status.
+
+#### Course flow
+
+1. **Prepare the environment** — run the workshop's Argo CD capability
+   preparation command and confirm that the capability is `ACTIVE`.
+2. **Verify the integration** — confirm that `Application`, `ApplicationSet`,
+   and `AppProject` resources are available:
+
+   ```bash
+   eksctl get capability --cluster "$EKS_CLUSTER_NAME" --region "$AWS_REGION"
+   kubectl get crd applications.argoproj.io applicationsets.argoproj.io \
+     appprojects.argoproj.io
+   ```
+
+3. **Sign in** — complete the one-time AWS IAM Identity Center console setup
+   and open the managed Argo CD UI. Authentication is through Identity Center;
+   do not look for an `argocd-initial-admin-secret`.
+4. **Connect the source** — use the pre-seeded CodeCommit repository and the
+   capability IAM role. The managed service reads the source from AWS-owned
+   infrastructure, so the cluster does not need Git SSH keys or personal
+   access tokens.
+5. **Register the target** — register the workshop EKS cluster and grant only
+   the Kubernetes permissions required by the catalog application namespace.
+6. **Create the Application** — point an Argo CD `Application` at the
+   repository path for the catalog manifests, set the target cluster and
+   namespace, and enable automated sync with pruning and self-healing.
+7. **Make a GitOps change** — edit the catalog deployment (for example, change
+   its replica count), commit and push to CodeCommit, then observe Argo CD
+   detect the revision and reconcile the workload.
+8. **Validate and troubleshoot** — compare the Git revision with the live
+   resource, inspect application health and sync history, and use the Argo CD
+   diff before forcing a manual sync.
+
+The expected result is a healthy, synchronized catalog application whose
+desired state is stored in CodeCommit. A direct `kubectl apply` is not the
+deployment mechanism; any emergency manual change must be reconciled back into
+Git.
+
+#### Managed versus self-managed learning note
+
+The workshop intentionally uses the managed capability so learners can focus
+on GitOps behavior and EKS integration. A self-managed Argo CD lab is useful
+for understanding controller Deployments, repository credentials, the Argo CD
+API server, upgrades, and scaling, but those operational responsibilities
+belong to the customer. Use the managed capability for the course path unless
+custom controller configuration or unsupported integrations are part of the
+learning objective.
 
 ---
 
@@ -169,7 +234,7 @@ Hands-on labs mirroring real AWS support cases:
 | Observability (logging/OpenSearch/metrics/Cost/Chaos) | 10-observability.md, 11-monitoring-alerting.md, 12-logging-architecture.md, 13-control-plane-logging.md |
 | Security (access/IRSA/Pod Identity/Secrets/GuardDuty/PSS/Kyverno) | 05-iam-security.md, 17-secrets-management.md, 16-security-scanning-devsecops.md |
 | Networking (CNI/NetworkPolicy/SG-for-Pods/Custom/Prefix) | 04-networking-deep-dive.md |
-| Automation (GitOps/ACK/Crossplane/kro/CodePipeline) | 14-deployment-cicd.md |
+| Automation (GitOps/ACK/Crossplane/kro/CodePipeline) | 14-deployment-cicd.md; this guide's [Argo CD course module](#argo-cd-course-module-gitops-delivery-on-eks) |
 | AI/ML on EKS (vLLM/Inferentia/Kiro) | 30-comparison-tables.md, 01-executive-overview.md |
 | Troubleshooting labs | 27-troubleshooting.md |
 | EKS Essentials (Auto Mode paths) | 03-cluster-types-compute.md (Auto Mode), 30-comparison-tables.md |
@@ -181,6 +246,7 @@ Hands-on labs mirroring real AWS support cases:
 Several tools in the workshop are newer and worth tracking in this repo:
 
 - **Amazon EKS Capabilities** — managed control-plane components (ACK, Argo CD, kro) that run on AWS-owned infrastructure; removes Helm installs and controller maintenance from customer responsibility.
+- **Argo CD course integration** — the managed capability authenticates through IAM Identity Center, reads the seeded CodeCommit source through its capability role, and reconciles registered EKS targets.
 - **kro (Kube Resource Orchestrator)** — a Kubernetes control plane that composes resources via `ResourceGraphDefinition`.
 - **KEDA (Kubernetes Event-Driven Autoscaling)** — event-driven pod autoscaling (Kafka, SQS, Prometheus, Cron, etc.).
 - **Kiro CLI** — natural language (LLM-driven) interface for EKS cluster operations.
@@ -214,6 +280,8 @@ Estimate: the modular Fundamentals → Networking core takes roughly 3–5 hours
 - [Amazon EKS Workshop](https://www.eksworkshop.com/)
 - [EKS Workshop GitHub (aws-samples/eks-workshop-v2)](https://github.com/aws-samples/eks-workshop-v2)
 - [Amazon EKS Capabilities announcement](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-eks-capabilities/)
+- [Continuous delivery with Argo CD](https://www.eksworkshop.com/docs/fastpaths/eks-capabilities/argocd/)
+- [EKS Capability Essentials](https://www.eksworkshop.com/docs/fastpaths/eks-capabilities)
 - [kro (Kube Resource Orchestrator)](https://kro.run/)
 - [AWS Observability Accelerator](https://aws-observability.github.io/terraform-aws-observability-accelerator/)
 - [CDK AWS Observability Accelerator](https://aws-observability.github.io/cdk-aws-observability-accelerator/)

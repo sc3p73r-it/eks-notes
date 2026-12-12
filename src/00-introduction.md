@@ -1,4 +1,4 @@
-# Amazon EKS Deep-Dive
+# Chapter 1 - Amazon EKS Deep-Dive
 
 ## Overview
 
@@ -25,4 +25,4 @@ Use the sidebar to navigate, the Prev/Next arrows at the bottom of each chapter,
 
 ---
 
-This site was built with [mdBook](https://rust-lang.github.io/mdBook/) and is hosted on GitHub Pages.
+This site is built with [md2book](https://md2book.thixpin.me/) and is hosted on GitHub Pages.

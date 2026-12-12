@@ -1,4 +1,4 @@
-# 6. EKS Add-ons
+# Chapter 7 - EKS Add-ons
 
 ## Overview
 

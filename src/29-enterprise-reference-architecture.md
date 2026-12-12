@@ -1,4 +1,4 @@
-# 29. Enterprise Reference Architecture
+# Chapter 30 - Enterprise Reference Architecture
 
 ## Overview
 

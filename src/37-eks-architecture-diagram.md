@@ -1,4 +1,4 @@
-# 37. EKS Architecture Diagram
+# Chapter 38 - EKS Architecture Diagram
 
 ## Overview
 

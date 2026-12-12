@@ -1,4 +1,4 @@
-# 7. EKS Storage Deep Dive
+# Chapter 8 - EKS Storage Deep Dive
 
 ## Overview
 

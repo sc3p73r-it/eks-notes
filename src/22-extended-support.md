@@ -1,4 +1,4 @@
-# 22. EKS Extended Support
+# Chapter 23 - EKS Extended Support
 
 ## Overview
 

@@ -1,0 +1,16 @@
+{
+  "name": "eks-notes",
+  "private": true,
+  "description": "Amazon EKS Deep-Dive documentation built with md2book",
+  "scripts": {
+    "fonts": "md2book fonts",
+    "build": "md2book build all",
+    "build:web": "md2book build web",
+    "qa": "md2book qa",
+    "serve": "md2book serve"
+  },
+  "devDependencies": {
+    "@thixpin/md2book": "0.7.3",
+    "playwright": "1.66.0"
+  }
+}

@@ -1,4 +1,4 @@
-# 20. EKS Disaster Recovery
+# Chapter 21 - EKS Disaster Recovery
 
 ## Overview
 

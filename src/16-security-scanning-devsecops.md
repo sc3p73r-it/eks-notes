@@ -1,4 +1,4 @@
-# 16. EKS Security Scanning and DevSecOps
+# Chapter 17 - EKS Security Scanning and DevSecOps
 
 ## Overview
 

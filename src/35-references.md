@@ -1,4 +1,4 @@
-# 35. References
+# Chapter 36 - References
 
 ## Overview
 
@@ -17,6 +17,8 @@ Curated list of official AWS, Kubernetes, and partner references for EKS operati
 - [IRSA (IAM Roles for Service Accounts)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html)
 - [EKS Auto Mode](https://docs.aws.amazon.com/eks/latest/userguide/automode.html)
 - [EKS Capabilities (managed ACK/Argo CD/kro)](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-eks-capabilities/)
+- [Argo CD on Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/argocd.html)
+- [Create an Argo CD capability](https://docs.aws.amazon.com/eks/latest/userguide/create-argocd-capability.html)
 - [EKS Hybrid Nodes](https://docs.aws.amazon.com/eks/latest/userguide/hybrid-nodes.html)
 - [EKS Optimized AMIs](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-ami.html)
 - [EKS Node Groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html)
@@ -83,6 +85,7 @@ Curated list of official AWS, Kubernetes, and partner references for EKS operati
 
 - [GitHub Actions documentation](https://docs.github.com/en/actions)
 - [Argo CD](https://argo-cd.readthedocs.io/en/stable/)
+- [Argo CD Application specification](https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/)
 - [Flux](https://fluxcd.io/)
 - [ACK (AWS Controllers for Kubernetes)](https://aws-controllers-k8s.github.io/community/)
 - [Crossplane](https://www.crossplane.io/)

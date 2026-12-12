@@ -1,4 +1,4 @@
-# 12. EKS Logging Architecture
+# Chapter 13 - EKS Logging Architecture
 
 ## Overview
 

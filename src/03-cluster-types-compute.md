@@ -1,4 +1,4 @@
-# 3. EKS Cluster Types and Compute Options
+# Chapter 4 - EKS Cluster Types and Compute Options
 
 ## Overview
 

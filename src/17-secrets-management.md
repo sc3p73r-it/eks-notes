@@ -1,4 +1,4 @@
-# 17. EKS Secrets Management
+# Chapter 18 - EKS Secrets Management
 
 ## Overview
 

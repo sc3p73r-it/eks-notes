@@ -1,8 +1,0 @@
-[book]
-title = "Amazon EKS Deep-Dive"
-authors = ["EKS Notes"]
-language = "en"
-src = "src"
-
-[output.html]
-no-section-label = false

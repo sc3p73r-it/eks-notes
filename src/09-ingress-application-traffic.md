@@ -1,4 +1,4 @@
-# 9. EKS Ingress and Application Traffic
+# Chapter 10 - EKS Ingress and Application Traffic
 
 ## Traffic Flow Overview
 

@@ -1,4 +1,4 @@
-# 11. EKS Monitoring and Alerting
+# Chapter 12 - EKS Monitoring and Alerting
 
 ## Overview
 

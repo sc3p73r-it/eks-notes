@@ -1,4 +1,4 @@
-# 18. EKS Encryption
+# Chapter 19 - EKS Encryption
 
 ## Overview
 

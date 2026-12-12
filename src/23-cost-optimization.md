@@ -109,7 +109,11 @@ EKS cost optimization requires understanding the full cost model: cluster pricin
 
 ### 1. Right-Sizing
 
-- Use `kubectl top` and VPA recommendations to right-size
+- Use the following command and VPA recommendations to right-size:
+
+  ```bash
+  kubectl top
+  ```
 - Avoid over-provisioning requests
 - Consolidate under-utilized nodes
 

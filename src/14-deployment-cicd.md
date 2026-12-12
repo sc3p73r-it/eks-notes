@@ -103,7 +103,7 @@ jobs:
 ```
 
 The application repository builds and publishes the image; it does not call
-`kubectl` or hold cluster-admin credentials. Argo CD watches the GitOps
+the Kubernetes CLI or hold cluster-admin credentials. Argo CD watches the GitOps
 repository and reconciles the EKS cluster after the commit is merged or
 approved. Use a GitHub App or another short-lived credential for
 `GITOPS_REPO_TOKEN`; do not store long-lived AWS or cluster credentials in the
@@ -253,13 +253,14 @@ controls access to source repositories and AWS services.
 
 Prerequisites include:
 
-- An EKS cluster and `kubectl` access
+- An EKS cluster and Kubernetes API access
 - AWS Identity Center configured for Argo CD users
 - An IAM capability role with only the source and deployment permissions Argo CD
   requires
 - A GitOps repository containing the desired Kubernetes state
 
-Create the capability with the AWS console, AWS CLI, or `eksctl` using the
+Create the capability with the AWS console, AWS CLI, or an infrastructure
+provisioning tool using the
 current EKS documentation for the required capability-role and Identity Center
 configuration. Verify that it becomes `ACTIVE` before applying Argo CD
 resources:
@@ -328,9 +329,15 @@ argocd app get my-app
 argocd app wait my-app --health --sync
 ```
 
-If an application is `OutOfSync`, inspect the repository revision and
-`argocd app diff my-app` before forcing a sync. Treat manual `kubectl apply` as
-an emergency operation and reconcile the same change back into Git afterward.
+If an application is `OutOfSync`, inspect the repository revision and compare
+the rendered manifests before forcing a sync:
+
+```bash
+argocd app diff my-app
+```
+
+Treat manual Kubernetes CLI applies as an emergency operation and reconcile the
+same change back into Git afterward.
 
 ### Deployment Strategies in Argo CD
 

@@ -319,7 +319,7 @@ aws eks create-addon \
 1. **Check compatibility**: Verify addon version supports current K8s version
 2. **Review changelog**: Check for breaking changes
 3. **Update in staging first**: Test on non-production cluster
-4. **Update production**: Use `--resolve-conflicts OVERWRITE`
+4. **Update production**: Select the overwrite conflict-resolution strategy
 5. **Validate**: Check addon pods, application functionality
 6. **Monitor**: Watch for errors in CloudWatch
 

@@ -248,17 +248,49 @@ terraform destroy
 
 ## Troubleshooting Quick References
 
-| Issue | Command |
-|-------|---------|
-| Cluster down | `aws eks describe-cluster`, `kubectl cluster-info` |
-| Node not ready | `kubectl describe node`, `journalctl -u kubelet` |
-| Pod pending | `kubectl describe pod` (events) |
-| CrashLoop | `kubectl logs --previous` |
-| ImagePull | `kubectl describe pod` + `aws ecr get-login-password` |
-| DNS | `kubectl run dnstest --image=busybox --rm -it -- nslookup kubernetes.default` |
-| ing | `kubectl describe svc`, `aws elbv2 describe-target-health` |
-| Auth | `aws sts get-caller-identity`, `kubectl auth can-i` |
-| PVC | `kubectl describe pvc`, `aws ec2 describe-volumes` |
+| Issue | Diagnostic group |
+|-------|------------------|
+| Cluster down | Cluster status and API connectivity |
+| Node not ready | Node and kubelet diagnostics |
+| Pod pending / CrashLoop | Pod events and previous logs |
+| ImagePull | Pod details and ECR authentication |
+| DNS | BusyBox DNS probe |
+| Ingress | Service and target health |
+| Auth | AWS identity and Kubernetes authorization |
+| PVC | PVC and EBS volume details |
+
+```bash
+# Cluster down
+aws eks describe-cluster
+kubectl cluster-info
+
+# Node not ready
+kubectl describe node
+journalctl -u kubelet
+
+# Pod pending / CrashLoop
+kubectl describe pod
+kubectl logs --previous
+
+# ImagePull
+kubectl describe pod
+aws ecr get-login-password
+
+# DNS
+kubectl run dnstest --image=busybox --rm -it -- nslookup kubernetes.default
+
+# Ingress
+kubectl describe svc
+aws elbv2 describe-target-health
+
+# Auth
+aws sts get-caller-identity
+kubectl auth can-i
+
+# PVC
+kubectl describe pvc
+aws ec2 describe-volumes
+```
 
 ---
 

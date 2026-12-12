@@ -109,7 +109,7 @@ aws guardduty update-detector \
 | `Policy:Kubernetes/AnonymousAccessGranted` | High-privilege RBAC granted |
 | `Policy:Kubernetes/AdminAccessToDefaultServiceAccount` | Admin SA used on default config |
 | `CryptoCurrency:Kubernetes/BitcoinTool` | Crypto-mining credentials in cluster |
-| `Execution:Kubernetes/ExecInPod` | `kubectl exec` unusual activity |
+| `Execution:Kubernetes/ExecInPod` | Remote pod execution activity |
 | `Backdoor:Kubernetes/CreateServiceAccount` | Suspicious SA creation |
 
 ---

@@ -294,7 +294,11 @@ data:
 |--------|--------|
 | Purpose | Non-confidential configuration |
 | Use case | YAML/JSON config, env vars |
-| Production | Use `kubectl create configmap --from-file` for config files |
+| Production | Use the ConfigMap command below for config files |
+
+```bash
+kubectl create configmap app-config --from-file=config.yaml
+```
 
 ### Secret
 

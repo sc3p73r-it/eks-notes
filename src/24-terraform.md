@@ -503,12 +503,17 @@ Updated State written back to S3
 | State | Remote state in S3 with DynamoDB locking |
 | Environments | Separate workspaces/directories |
 | Modules | Reusable, versioned modules |
-| Validation | `terraform validate` + `plan` in CI |
-| Drift | `terraform plan` in nightly CI job |
+| Validation | Run the validation commands below in CI |
+| Drift | Run the plan command below in a nightly CI job |
 | Secrets | Use provider-level secrets, not in tfvars |
 | K8s resources | Use GitOps (Argo CD) rather than Terraform for in-cluster resources |
 | Version control | Pin Terraform provider versions |
 | Tags | Enforce consistent tagging for Cost Explorer |
+
+```bash
+terraform validate
+terraform plan
+```
 
 ---
 

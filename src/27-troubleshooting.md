@@ -2,7 +2,9 @@
 
 ## Overview
 
-This is a practical troubleshooting guide for EKS covering cluster, node, pod, networking, IAM, and storage issues. Commands use `kubectl`, `aws eks`, `aws ec2`, `aws iam`, `aws logs`, and `helm`.
+This is a practical troubleshooting guide for EKS covering cluster, node, pod,
+networking, IAM, and storage issues. Examples use the Kubernetes, AWS, and Helm
+CLIs.
 
 ---
 
@@ -401,18 +403,44 @@ helm rollback <release> <revision> -n <namespace>
 
 ## Command Reference by Category
 
-| Category | Command |
-|----------|---------|
-| Cluster | `aws eks describe-cluster`, `kubectl cluster-info` |
-| API server | `kubectl get --raw /healthz` |
-| Auth | `aws sts get-caller-identity`, `kubectl auth can-i` |
-| Nodes | `kubectl get/describe nodes`, `kubectl top node` |
-| Pods | `kubectl describe pod`, `kubectl logs` |
-| Networking | `kubectl get endpoints`, `kubectl exec` |
-| IAM | `aws iam simulate-*`, `aws sts` |
-| Storage | `kubectl get pvc/pv`, `kubectl describe sc` |
-| Logs | `aws logs filter-log-events` |
-| Helm | `helm status/history/list` |
+| Category | Examples |
+|----------|----------|
+| Cluster and API server | Cluster status and API health |
+| Authentication | AWS caller identity and Kubernetes authorization |
+| Nodes and pods | Node, pod, and log inspection |
+| Networking | Endpoint and pod execution checks |
+| IAM and storage | IAM simulation, PVC, and storage-class checks |
+| Logs and Helm | CloudWatch log and Helm release checks |
+
+```bash
+# Cluster and API server
+aws eks describe-cluster
+kubectl cluster-info
+kubectl get --raw /healthz
+
+# Authentication
+aws sts get-caller-identity
+kubectl auth can-i
+
+# Nodes and pods
+kubectl get/describe nodes
+kubectl top node
+kubectl describe pod
+kubectl logs
+
+# Networking
+kubectl get endpoints
+kubectl exec
+
+# IAM and storage
+aws iam simulate-*
+kubectl get pvc/pv
+kubectl describe sc
+
+# Logs and Helm
+aws logs filter-log-events
+helm status/history/list
+```
 
 ---
 

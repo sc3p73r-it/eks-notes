@@ -21,7 +21,8 @@ The workshop is organized into **two learning paths**:
 
 1. **Setup** — either at an AWS event (pre-provisioned) or in your own account; the guide provides an IDE + cluster ready to use.
 2. **Navigating the labs** — learn the lab conventions.
-3. **Getting started** — deploy the retail sample application and explore `kubectl`.
+3. **Getting started** — deploy the retail sample application and explore the
+   Kubernetes CLI.
 
 ### Developer Essentials
 
@@ -107,7 +108,7 @@ By the end of the lab, you should be able to:
    diff before forcing a manual sync.
 
 The expected result is a healthy, synchronized catalog application whose
-desired state is stored in CodeCommit. A direct `kubectl apply` is not the
+desired state is stored in CodeCommit. A direct imperative apply is not the
 deployment mechanism; any emergency manual change must be reconciled back into
 Git.
 

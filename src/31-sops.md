@@ -50,7 +50,12 @@ aws eks describe-cluster --name my-cluster --query "cluster.status"
 ```
 
 ### Expected Result
-Cluster status `ACTIVE`, `kubectl get svc` returns kube-system services.
+The cluster reports an `ACTIVE` status and the command below returns the
+kube-system services:
+
+```bash
+kubectl get svc
+```
 
 ---
 
@@ -203,7 +208,10 @@ kubectl get pods -n kube-system -l app.kubernetes.io/name=aws-load-balancer-cont
 aws eks create-addon --cluster-name my-cluster --addon-name aws-ebs-csi-driver
 # Verify storageclass
 kubectl get sc
-kubectl apply -f - <<EOF
+kubectl apply -f storage-class.yaml
+```
+
+```yaml
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
@@ -214,7 +222,6 @@ allowVolumeExpansion: true
 parameters:
   type: gp3
   encrypted: "true"
-EOF
 ```
 
 ### Validation
@@ -336,7 +343,10 @@ kubectl rollout undo deployment/my-app -n production
 ### Steps
 
 ```bash
-cat <<EOF | kubectl apply -f -
+kubectl apply -f hpa.yaml
+```
+
+```yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -356,7 +366,6 @@ spec:
         target:
           type: Utilization
           averageUtilization: 70
-EOF
 ```
 
 ### Validation
@@ -450,7 +459,12 @@ kubectl top node
 kubectl get events --field-selector involvedObject.kind=Node --sort-by=.metadata.creationTimestamp
 ```
 
-For NotReady: SSH/SSM to node, check `systemctl status kubelet`, `journalctl -u kubelet`.
+For NotReady: connect to the node through SSH or SSM, then run:
+
+```bash
+systemctl status kubelet
+journalctl -u kubelet
+```
 
 ---
 

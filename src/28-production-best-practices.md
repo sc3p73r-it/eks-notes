@@ -113,7 +113,11 @@ A production-ready EKS cluster requires deliberate choices in security, reliabil
 - Always set CPU/memory requests
 - Set limits (avoid runaway memory)
 - Use VPA recommendations to right-size
-- Monitor with `kubectl top`
+- Monitor with the following command:
+
+  ```bash
+  kubectl top
+  ```
 
 ### Autoscaling
 
@@ -190,7 +194,11 @@ A production-ready EKS cluster requires deliberate choices in security, reliabil
 
 ### Right Sizing
 
-- Analyze utilization with `kubectl top` and CloudWatch
+- Analyze utilization with the following command and CloudWatch:
+
+  ```bash
+  kubectl top
+  ```
 - Downsize or consolidate underutilized pods/nodes
 - Use VPA recommendations
 

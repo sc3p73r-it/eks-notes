@@ -60,7 +60,9 @@ Amazon EKS separates responsibilities between AWS (control plane) and the custom
 
 ### Kubernetes API Server (kube-apiserver)
 
-The API server is the front door to the Kubernetes control plane. Every `kubectl` command, every controller loop, and every kubelet heartbeat goes through the API server.
+The API server is the front door to the Kubernetes control plane. Every
+Kubernetes CLI request, every controller loop, and every kubelet heartbeat goes
+through the API server.
 
 - **Runs in**: AWS-managed account, across 3 AZs
 - **Endpoint**: Public, private, or both (customer-configurable)

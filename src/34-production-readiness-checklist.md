@@ -8,9 +8,23 @@ A comprehensive production readiness checklist for EKS clusters and the applicat
 
 ## Infrastructure & Cluster
 
-- [ ] Cluster control plane running a **supported EKS version** (EKS Standard Support), with upgrade path documented. Verify: `aws eks describe-cluster --name <cluster>`
-- [ ] Control plane logging (api/audit/authenticator/controllerManager/scheduler) enabled. Verify: `aws eks describe-cluster` `logging`
-- [ ] EKS cluster **encryption enabled** (KMS envelope encryption on secrets). Verify: `aws eks describe-cluster --query cluster.encryptionConfig`
+- [ ] Cluster control plane running a **supported EKS version** (EKS Standard Support), with upgrade path documented. Verify with:
+
+  ```bash
+  aws eks describe-cluster --name <cluster>
+  ```
+
+- [ ] Control plane logging (api/audit/authenticator/controllerManager/scheduler) enabled. Verify with:
+
+  ```bash
+  aws eks describe-cluster
+  ```
+
+- [ ] EKS cluster **encryption enabled** (KMS envelope encryption on secrets). Verify with:
+
+  ```bash
+  aws eks describe-cluster --query cluster.encryptionConfig
+  ```
 - [ ] Cluster endpoint configured with **private access PLUS restricted public CIDR** (or private-only). Verify: `resourcesVpcConfig.endpointPublicAccess`
 - [ ] Cluster is region/AZ redundant; control plane spans 3 AZs automatically.
 - [ ] kubectl access uses **EKS Access Entries** (not legacy aws-auth), principals are IAM roles, not long-lived users.

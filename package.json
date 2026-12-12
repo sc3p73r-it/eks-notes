@@ -5,7 +5,9 @@
   "scripts": {
     "fonts": "md2book fonts",
     "build": "md2book build all",
+    "postbuild": "node scripts/optimize-web-reader.mjs",
     "build:web": "md2book build web",
+    "postbuild:web": "node scripts/optimize-web-reader.mjs",
     "qa": "md2book qa",
     "serve": "md2book serve"
   },

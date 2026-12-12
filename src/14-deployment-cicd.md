@@ -27,6 +27,8 @@ A production CI/CD pipeline for EKS automates the path from source code to runni
 
 ---
 
+<div style="break-before: page; page-break-before: always;">&nbsp;</div>
+
 ## GitHub Actions CI Pipeline
 
 ```yaml

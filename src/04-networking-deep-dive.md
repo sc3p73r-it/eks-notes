@@ -380,6 +380,8 @@ spec:
 
 ---
 
+<div style="break-before: page; page-break-before: always;">&nbsp;</div>
+
 ## Network Policies
 
 ```yaml

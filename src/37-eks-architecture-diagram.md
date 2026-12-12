@@ -6,8 +6,6 @@ Diagram of the core Amazon EKS architecture: control plane, data plane (nodes), 
 
 ---
 
-<div style="break-before: page;"></div>
-
 ```
      ┌──────────────────────────────────────────────────────────┐
      │           AMAZON EKS ARCHITECTURE (Simplified)           │

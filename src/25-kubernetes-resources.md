@@ -104,7 +104,13 @@ spec:
 | Use case | Managed by Deployments; rarely created directly |
 | Production | Let Deployment manage ReplicaSet |
 
+<div style="break-before: page; page-break-before: always;">&nbsp;</div>
+
 ### StatefulSet
+
+StatefulSets provide stable pod identity and persistent storage for workloads
+that require ordered deployment or durable data. For production databases,
+prefer a managed service such as Amazon RDS or Aurora when practical.
 
 ```yaml
 apiVersion: apps/v1

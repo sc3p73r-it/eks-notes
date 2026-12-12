@@ -1,5 +1,52 @@
 # Chapter 1 - Amazon EKS Deep-Dive
 
+<style>
+@media print {
+  .chapter-head {
+    padding-top: 24mm;
+    margin-bottom: 10mm;
+  }
+
+  h2 + table,
+  h3 + table,
+  h4 + table,
+  h5 + table,
+  h6 + table {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+
+  table {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h2, h3, h4, h5, h6 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  h2 + pre,
+  h3 + pre,
+  h4 + pre,
+  h5 + pre,
+  h6 + pre {
+    break-before: avoid-page;
+    page-break-before: avoid;
+  }
+
+  pre {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+}
+</style>
+
 ## Overview
 
 This is a comprehensive, enterprise-grade knowledge base covering Amazon EKS architecture, operations, security, and production best practices.

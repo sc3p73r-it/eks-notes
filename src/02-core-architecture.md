@@ -8,8 +8,6 @@ Amazon EKS separates responsibilities between AWS (control plane) and the custom
 
 ## Architecture Diagram
 
-<div style="break-before: page;"></div>
-
 ```
      ┌──────────────────────────────────────────────────────────┐
      │                 AWS REGION / EKS                         │

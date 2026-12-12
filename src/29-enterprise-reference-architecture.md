@@ -8,8 +8,6 @@ This section presents a complete enterprise reference architecture incorporating
 
 ## Architecture Diagram
 
-<div style="break-before: page;"></div>
-
 ```
      ┌──────────────────────────────────────────────────────────┐
      │             ENTERPRISE AWS / EKS ARCHITECTURE            │

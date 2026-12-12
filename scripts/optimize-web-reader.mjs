@@ -2,48 +2,52 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const webDir = resolve("dist/book/web");
-const chaptersDir = join(webDir, "chapters");
-const articleOpen = '<article class="reader-flow">';
+const scheduleMarker = "md2book: coalesce reader layout requests";
 
-function compactReader(html, selectedChapter) {
-  const articleStart = html.indexOf(articleOpen);
-  const articleEnd = html.indexOf("</article>", articleStart);
-  if (articleStart < 0 || articleEnd < 0) {
-    throw new Error("Generated web page is missing the reader flow");
+function optimizeReaderScript(path) {
+  let source = readFileSync(path, "utf8");
+  if (source.includes(scheduleMarker)) return false;
+
+  const measureDeclaration = "  function measure() {";
+  if (!source.includes(measureDeclaration)) {
+    throw new Error(`Reader script is missing measure(): ${path}`);
   }
 
-  const flowStart = articleStart + articleOpen.length;
-  const flow = html.slice(flowStart, articleEnd);
-  const firstChapter = flow.indexOf('<section class="book-chapter"');
-  const backMatter = flow.indexOf('<section class="back-matter');
-  if (firstChapter < 0 || backMatter < 0) {
-    throw new Error("Generated reader flow is missing chapter or back matter sections");
+  source = source.replace(
+    measureDeclaration,
+    `  // ${scheduleMarker}; font and load events otherwise trigger duplicate full-book layouts.
+  let measureFrame = 0;
+  function scheduleMeasure() {
+    if (measureFrame) return;
+    measureFrame = requestAnimationFrame(() => {
+      measureFrame = 0;
+      measure();
+    });
   }
 
-  const prefix = flow.slice(0, firstChapter);
-  const suffix = flow.slice(backMatter);
-  let selected = "";
-  if (selectedChapter) {
-    const chapterStart = flow.indexOf(
-      `<section class="book-chapter" data-chapter="${selectedChapter}"`,
-    );
-    if (chapterStart < 0) {
-      throw new Error(`Generated reader is missing ${selectedChapter}`);
-    }
-    const nextChapter = flow.indexOf('<section class="book-chapter"', chapterStart + 1);
-    selected = flow.slice(chapterStart, nextChapter >= 0 ? nextChapter : backMatter);
-  }
+${measureDeclaration}`,
+  );
+  source = source.replace(
+    "window.clearTimeout(resizeTimer);\n    resizeTimer = window.setTimeout(measure, 100);",
+    "window.clearTimeout(resizeTimer);\n    resizeTimer = window.setTimeout(scheduleMeasure, 100);",
+  );
+  source = source.replace(
+    "window.addEventListener(\"load\", measure);\n  document.fonts?.ready.then(measure);",
+    "window.addEventListener(\"load\", scheduleMeasure);\n  document.fonts?.ready.then(scheduleMeasure);",
+  );
 
-  return html.slice(0, flowStart) + prefix + selected + suffix + html.slice(articleEnd);
+  writeFileSync(path, source);
+  return true;
 }
 
-const indexPath = join(webDir, "index.html");
-writeFileSync(indexPath, compactReader(readFileSync(indexPath, "utf8"), null));
-
-for (const name of readdirSync(chaptersDir).filter((file) => /^ch\d+\.html$/.test(file))) {
-  const slug = name.slice(0, -".html".length);
-  const path = join(chaptersDir, name);
-  writeFileSync(path, compactReader(readFileSync(path, "utf8"), slug));
+const readerScripts = readdirSync(webDir).filter((name) => /^reader\..+\.js$/.test(name));
+if (readerScripts.length !== 1) {
+  throw new Error(`Expected one generated reader script, found ${readerScripts.length}`);
 }
 
-console.log("Optimized web reader: each page now paginates only its active chapter.");
+const changed = optimizeReaderScript(join(webDir, readerScripts[0]));
+console.log(
+  changed
+    ? "Optimized reader layout scheduling without removing chapter content."
+    : "Reader layout scheduling was already optimized.",
+);
